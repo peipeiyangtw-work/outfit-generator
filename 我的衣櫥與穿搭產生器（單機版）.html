@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的衣櫥與穿搭產生器（空白範本）</title>
+<meta name="claude:search" content="空白範本版的個人衣櫥資料庫與穿搭產生器。用手機照片新增自己的衣物、鞋、包和配件，標記近臉配色，再依場合、天氣、心情產生穿搭和模擬圖。資料只存在自己的瀏覽器。">
+<style>
+:root{color-scheme:light dark;--bg:#F2D1C5;--fg:#4A2E25;--card:#FBEFEA;--mut:#7A584D;--acc:#C85F7D;--on:#fff;--acc2:#4A2E25;--on2:#F2D1C5;--line:#E3B9AB;--fig:#E8B7A8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1913;--fg:#F2D1C5;--card:#3B251E;--mut:#C9A597;--acc:#C85F7D;--on:#fff;--acc2:#F2D1C5;--on2:#4A2E25;--line:#5C3D33;--fig:#4A2E25}}
+:root[data-theme="dark"]{--bg:#2A1913;--fg:#F2D1C5;--card:#3B251E;--mut:#C9A597;--acc:#C85F7D;--on:#fff;--acc2:#F2D1C5;--on2:#4A2E25;--line:#5C3D33;--fig:#4A2E25}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:21px;margin:4px 0 14px}h2{font-size:15px;margin:18px 0 8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+button,select,input{font:inherit;color:var(--fg)}
+.tabs button,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;cursor:pointer}
+.tabs button{flex:1;border-radius:10px;padding:8px 4px}
+.on{background:var(--acc2)!important;color:var(--on2)!important;border-color:var(--acc2)!important}
+.grp{margin:0 0 12px}.grp b{display:block;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.go{width:100%;padding:13px;border:0;border-radius:12px;background:var(--acc);color:var(--on);font-weight:700;font-size:16px;cursor:pointer;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.fig{background:var(--fig);border-radius:12px;display:flex;justify-content:center;padding:8px 0}
+.fig svg{width:min(62%,250px);height:auto}
+.it{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.it:first-of-type{border-top:0}
+.it>div{flex:1;min-width:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.45);margin-top:2px}
+.ph{flex:none;width:78px;height:78px;object-fit:contain;background:var(--fig);border-radius:10px;border:1px solid var(--line)}
+.it small{display:block;color:var(--mut);font-size:13px}
+.tag{font-size:12px;border-radius:6px;padding:1px 7px;margin-left:6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.m{color:var(--acc2);border-color:var(--acc)}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+.sum{font-weight:600;margin:12px 0 2px}
+label.f{display:block;margin:0 0 11px;font-size:13px;color:var(--mut)}
+label.f input[type=text],label.f select,label.f input[type=file]{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px}
+input[type=color]{display:block;width:100%;height:42px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pv{max-width:140px;max-height:140px;border-radius:10px;display:block;margin:6px 0}
+.del{border:1px solid var(--line);background:none;border-radius:8px;padding:4px 9px;color:var(--mut);cursor:pointer;flex:none}
+textarea{width:100%;box-sizing:border-box;height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:8px;font-size:12px}
+.del{border:1px solid var(--line);background:none;border-radius:8px;padding:4px 9px;color:var(--mut);cursor:pointer;flex:none;font:inherit}
+.pv{max-width:140px;max-height:140px;border-radius:10px;display:block;margin:6px 0}
+label.f{display:block;margin:0 0 11px;font-size:13px;color:var(--mut)}
+label.f input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit}
+#lg-sel{flex:1;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>我的衣櫥與穿搭產生器</h1>
+<div class="tabs"><button id="t1">產生穿搭</button><button id="t2">我的衣櫥</button><button id="t3">新增單品</button><button id="t9">穿搭紀錄</button></div>
+<section id="gen" hidden>
+<div class="grp"><b>場合</b><div class="row" id="g-occ"></div></div>
+<div class="grp"><b>天氣</b><div class="row" id="g-temp"></div></div>
+<div class="grp"><b>今天想要的感覺</b><div class="row" id="g-mood"></div></div>
+<div class="grp"><b>指定單品（選填，會以它為主搭配）</b><select id="g-anc" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit"></select></div>
+<div class="grp"><div class="row" id="g-rain"></div></div>
+<button class="go" id="go">產生穿搭</button>
+<div class="card" id="out" hidden><div class="fig" id="fig"></div><div class="sum" id="sum"></div><div id="list"></div><button class="chip" id="wear" style="margin-top:10px">記錄今天穿這套</button>
+<div class="note">模擬圖是用單品顏色畫的示意圖，單品旁的照片是你自己的實拍。不喜歡就再按一次。</div></div>
+<div class="note" id="gmsg"></div>
+</section>
+<section id="db" hidden></section>
+<section id="add" hidden>
+<div class="card" style="margin-top:0">
+<label class="f">照片（從相簿選，顏色會從照片中央自動取，不準就自己改）<input type="file" id="f-img" accept="image/*"></label>
+<img id="pv" class="pv" alt="" hidden>
+<label class="f">名稱<input type="text" id="f-n" placeholder="例如：藏藍針織外套"></label>
+<label class="f">分類<select id="f-cat"><option value="top">上衣</option><option value="outer">外套</option><option value="bottom">下身</option><option value="shoe">鞋</option><option value="bag">包</option><option value="scarf">圍巾</option><option value="silk">絲巾</option><option value="belt">皮帶</option><option value="hat">帽子</option></select></label>
+<label class="f">顏色<input type="color" id="f-c" value="#888888"></label>
+<label class="f" data-for="bottom">形狀<select id="f-shape"><option value="pants">長褲</option><option value="wide">寬褲</option><option value="skirt">短裙</option><option value="long">長裙</option><option value="dress">連身裙</option></select></label>
+<label class="f" data-for="top outer">保暖度<select id="f-w"><option value="1">薄（夏天或室內）</option><option value="2" selected>中</option><option value="3">厚（冬天）</option></select></label>
+<label class="f" data-for="top outer bottom shoe bag">正式度<select id="f-f"><option value="1">休閒</option><option value="2" selected>日常</option><option value="3">正式</option></select></label>
+<label class="f" data-for="top outer">近臉效果（靠近臉時，氣色變好選主力色，顯暗沉或蒼白選偏挑色）<select id="f-face"><option value="2">主力色，近臉顯氣色</option><option value="1" selected>可穿</option><option value="0">偏挑色，不要貼臉</option></select></label>
+<label class="f" data-for="shoe"><span><input type="checkbox" id="f-rain"> 雨天適合（防水或耐髒）</span></label>
+<div class="grp"><b>適合的感覺（可複選）</b><div class="row" id="f-tags"></div></div>
+<button class="go" id="save">加入衣櫥</button><div class="note" id="fmsg"></div></div>
+<div class="note">近臉色怎麼判斷：在自然光下，把單品放在下巴到胸口的位置照鏡子。臉看起來更亮、更有精神是主力色，變灰、變黃或有黑眼圈感就是偏挑色。偏挑色放下半身或外層，或搭一條亮色絲巾。</div>
+</section>
+<section id="lg" hidden><div id="lg-form"></div><div id="lg-list"></div></section></main>
+<script>
+var W=[],MEM=null,CAT={top:"上衣",outer:"外套",bottom:"下身",shoe:"鞋",bag:"包",scarf:"圍巾",silk:"絲巾",belt:"皮帶",hat:"帽子"};
+var FT=["偏挑色","可穿","主力色"],MD=[["亮眼","b"],["溫柔","s"],["低調","c"],["俐落","k"]];
+var OPT={occ:[["通勤上班",3],["約會",2],["朋友聚餐",2],["假日休閒",1]],temp:[["炎熱 27度以上","hot"],["舒適 22到26度","mild"],["微涼 16到21度","cool"],["寒冷 15度以下","cold"]],mood:MD};
+var st={occ:3,temp:"mild",mood:"b",rain:false},ftags={},curImg="";
+function load(){try{var s=localStorage.getItem("wd1");if(s)W=JSON.parse(s)}catch(e){W=MEM||[]}}
+function save(){try{localStorage.setItem("wd1",JSON.stringify(W));return true}catch(e){MEM=W;return false}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(i){return document.getElementById(i)}
+function by(c){return W.filter(function(x){return x.cat===c})}
+function pk(a){return a[Math.floor(Math.random()*a.length)]}
+function chips(id,arr,key){var el=$(id);el.innerHTML="";arr.forEach(function(a){var b=document.createElement("button");b.className="chip"+(st[key]===a[1]?" on":"");b.textContent=a[0];b.onclick=function(){st[key]=a[1];chips(id,arr,key)};el.appendChild(b)})}
+function rainChip(){var el=$("g-rain");el.innerHTML="";var b=document.createElement("button");b.className="chip"+(st.rain?" on":"");b.textContent=st.rain?"會下雨":"不會下雨";b.onclick=function(){st.rain=!st.rain;rainChip()};el.appendChild(b)}
+function tagChips(){var el=$("f-tags");el.innerHTML="";MD.forEach(function(a){var b=document.createElement("button");b.className="chip"+(ftags[a[1]]?" on":"");b.textContent=a[0];b.onclick=function(){ftags[a[1]]=!ftags[a[1]];tagChips()};el.appendChild(b)})}
+function gen(){
+ var T=by("top"),B=by("bottom"),O=by("outer"),S=by("shoe"),G=by("bag"),SC=by("scarf"),SK=by("silk"),A=SC.concat(SK),BL=by("belt"),HT=by("hat");
+ if(!T.length||!B.length)return null;
+ var F=st.occ,M=st.mood,tg={hot:1,mild:1.6,cool:4,cold:5.5}[st.temp],needO=st.temp==="cool"||st.temp==="cold",best=null,bs=-99;
+ for(var i=0;i<500;i++){
+  var t=pk(T),b=pk(B),o=needO&&O.length?pk(O):null,s=S.length?pk(S):null,g=G.length?pk(G):null,a=null,r=Math.random(),sc=0;
+  if(needO){if(A.length&&r<.65)a=pk(A)}else if(st.temp==="mild"&&SK.length&&r<.5)a=pk(SK);
+  var bl=(BL.length&&F>=2&&Math.random()<.5&&b.shape!=="dress")?pk(BL):null,ht=(HT.length&&(st.temp==="hot"||st.temp==="mild")&&F<=2&&!st.rain&&Math.random()<.45)?pk(HT):null;if(AN){var q=AN.it;switch(AN.k){case"t":t=q;break;case"b":b=q;break;case"o":o=q;break;case"s":s=q;break;case"g":g=q;break;case"a":a=q;break;case"bl":bl=q;break;case"ht":ht=q}}
+  sc-=2*Math.abs(t.w+(o?o.w:0)-tg);
+  sc-=1.4*(Math.abs(t.f-F)+Math.abs(b.f-F)+(o?Math.abs(o.f-F):0)+(s?Math.abs(s.f-F)*.6:0));
+  if(t.tags.indexOf(M)>-1)sc+=2.5;if(o&&o.tags.indexOf(M)>-1)sc+=1.5;if(b.tags.indexOf(M)>-1)sc+=.7;
+  if(t.face===2)sc+=2;else if(t.face===0)sc-=(o&&o.face===2)?.5:2.5;
+  if(o&&t.face===0&&o.face===0)sc-=2;
+  if(st.rain&&s)sc+=s.rain?3:-2;
+  if(g){if(g.f>F)sc-=1;if(g.tags.indexOf(M)>-1)sc+=.8}
+  if(a){if(a.tags.indexOf(M)>-1)sc+=1;if(t.face===0&&a.cat==="silk")sc+=1.5;if(a.c===t.c)sc-=3}
+  sc+=LB(t)*1.2+(o?LB(o)*.8:0)+LB(b)*.5;sc+=Math.random()*1.6;
+  if(sc>bs){bs=sc;best={t:t,b:b,o:o,s:s,g:g,a:a,bl:bl,ht:ht}}}
+ return best}
+function drawFig(P){
+ var k="rgba(0,0,0,.25)",sk="#efd5c1",hr="#18151b",x="",lum=function(h){var n=parseInt(h.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)/255},
+ sh=function(d,f){return'<path d="'+d+'" fill="'+f+'" stroke="'+k+'" stroke-width=".8" stroke-linejoin="round"/><path d="'+d+'" fill="url(#sd)"/>'},
+ ln=function(d,c,w){return'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(w||1)+'" stroke-linecap="round"/>'},
+ dk=lum(P.t)>.55?"#222":"#fff",tn=P.tn,sl=/背心|無袖/.test(tn);
+ x+='<defs><linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>'
+ +'<pattern id="st" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="2.6" fill="'+dk+'" fill-opacity=".55"/></pattern>'
+ +'<pattern id="dt" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.3" fill="'+dk+'" fill-opacity=".8"/></pattern>'
+ +'<pattern id="gm" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="'+dk+'" fill-opacity=".45"/></pattern></defs>';
+ x+='<ellipse cx="100" cy="366" rx="58" ry="5" fill="rgba(0,0,0,.14)"/>';
+ x+=sh("M74 50Q72 20 100 20Q128 20 126 50L128 90Q119 95 112 86L88 86Q81 95 72 90Z",hr);
+ x+='<path d="M93 68L107 68L108 92L92 92Z" fill="'+sk+'"/><path d="M93 80Q100 86 107 80L107 74L93 74Z" fill="rgba(0,0,0,.08)"/><ellipse cx="100" cy="50" rx="19" ry="22" fill="'+sk+'"/>';
+ x+='<ellipse cx="92.5" cy="54" rx="1.7" ry="2.1" fill="#2b2227"/><ellipse cx="107.5" cy="54" rx="1.7" ry="2.1" fill="#2b2227"/>'+ln("M88 48Q92 46 96 48","#3a2f33",1)+ln("M104 48Q108 46 112 48","#3a2f33",1)+ln("M100 55L99 60Q100 61 102 60","rgba(120,70,60,.4)",.9)+'<path d="M95.5 65Q100 68.500 104.500 65Q100 66.500 95.500 65Z" fill="#c9787c"/><circle cx="88" cy="61" r="3.500" fill="#e79a98" fill-opacity=".25"/><circle cx="112" cy="61" r="3.500" fill="#e79a98" fill-opacity=".25"/>';
+ x+='<path d="M79 52Q79 26 100 26Q121 26 121 52Q112 36 100 38Q88 36 79 52Z" fill="'+hr+'"/>'+ln("M88 30Q100 26 112 30","rgba(255,255,255,.18)",1.2);
+ var sp=P.sp,sk2=sp==="skirt"||sp==="long"||sp==="dress",hem=sp==="long"?336:sp==="dress"?292:296,pl="rgba(0,0,0,.1)";
+ if(sk2){x+='<path d="M84 '+(hem+4)+'L96 '+(hem+4)+'L95 346L86 346Z" fill="'+sk+'"/><path d="M104 '+(hem+4)+'L116 '+(hem+4)+'L114 346L105 346Z" fill="'+sk+'"/>';
+  var e=sp==="long"?[52,148,334,342]:sp==="dress"?[61,139,292,299]:[59,141,296,304];
+  x+=sh("M74 190L126 190L"+e[1]+" "+e[2]+"Q100 "+e[3]+" "+e[0]+" "+e[2]+"Z",P.b)+ln("M88 196L"+(e[0]+22)+" "+e[2],pl)+ln("M100 196L100 "+(e[2]+4),pl)+ln("M112 196L"+(e[1]-22)+" "+e[2],pl)}
+ else if(sp==="wide")x+=sh("M70 192L100 192L101 346L62 346Q66 270 70 192Z",P.b)+sh("M130 192L100 192L99 346L138 346Q134 270 130 192Z",P.b)+ln("M85 200L82 340",pl)+ln("M115 200L118 340",pl)+'<rect x="62" y="340" width="39" height="6" fill="rgba(0,0,0,.12)"/><rect x="99" y="340" width="39" height="6" fill="rgba(0,0,0,.12)"/>';
+ else x+=sh("M74 192L100 192L99 346L78 346Q76 270 74 192Z",P.b)+sh("M126 192L100 192L101 346L122 346Q124 270 126 192Z",P.b)+ln("M87 200L88 340",pl)+ln("M113 200L112 340",pl)+'<rect x="78" y="340" width="21" height="6" fill="rgba(0,0,0,.12)"/><rect x="101" y="340" width="21" height="6" fill="rgba(0,0,0,.12)"/>';
+ if(P.s){var sn=P.sn||"",ty=/靴/.test(sn)?0:/跑|運動/.test(sn)?1:2;[88,112].forEach(function(cx){
+  if(ty===0)x+=sh("M"+(cx-9)+" 326L"+(cx+9)+" 326L"+(cx+10)+" 346Q"+(cx+16)+" 348 "+(cx+16)+" 354L"+(cx-14)+" 354Q"+(cx-14)+" 347 "+(cx-9)+" 346Z",P.s)+'<rect x="'+(cx-15)+'" y="353" width="31" height="4" rx="2" fill="#2b2b2b"/>';
+  else if(ty===1)x+=sh("M"+(cx-12)+" 344Q"+cx+" 339 "+(cx+13)+" 347Q"+(cx+18)+" 350 "+(cx+16)+" 354L"+(cx-14)+" 354Q"+(cx-16)+" 349 "+(cx-12)+" 344Z",P.s)+'<rect x="'+(cx-16)+'" y="352" width="34" height="6" rx="3" fill="#f6f6f6" stroke="'+k+'" stroke-width=".6"/>';
+  else x+=sh("M"+(cx-11)+" 346Q"+cx+" 343 "+(cx+12)+" 348L"+(cx+19)+" 354L"+(cx-13)+" 354Z",P.s)+'<rect x="'+(cx-13)+'" y="353" width="32" height="2.500" rx="1" fill="rgba(0,0,0,.35)"/>'})}
+ var TB="M73 92Q100 85 127 92L129 122Q124 152 127 194L73 194Q76 152 71 122Z",SL="M73 92Q57 99 52 132L44 196Q47 200 55 198L64 152Q69 124 72 112Z",SR="M127 92Q143 99 148 132L156 196Q153 200 145 198L136 152Q131 124 128 112Z";
+ x+=sh(TB,sl?P.t:P.t);
+ if(sl)x+='<path d="'+SL+'" fill="'+sk+'"/><path d="'+SR+'" fill="'+sk+'"/>';else x+=sh(SL,P.t)+sh(SR,P.t);
+ var pt=/條紋/.test(tn)?"st":/點/.test(tn)?"dt":/幾何|格/.test(tn)?"gm":null;
+ if(pt){x+='<path d="'+TB+'" fill="url(#'+pt+')"/>';if(!sl)x+='<path d="'+SL+'" fill="url(#'+pt+')"/><path d="'+SR+'" fill="url(#'+pt+')"/>'}
+ if(/高領/.test(tn))x+=sh("M91 76L109 76L110 92L90 92Z",P.t);
+ else{x+='<path d="M90 88L100 106L110 88Z" fill="'+sk+'"/>';if(/領|襯衫/.test(tn))x+=sh("M90 88L99 108L83 99Z",P.t)+sh("M110 88L101 108L117 99Z",P.t)}
+ if(P.bl)x+='<rect x="73" y="180" width="54" height="5" fill="'+P.bl+'"/><rect x="95" y="178.500" width="10" height="8" rx="1.500" fill="none" stroke="#cfcfd6" stroke-width="1.600"/>';
+ if(P.o){var L=214+((P.ow||2)-1)*18,c=P.o;
+  x+=sh("M71 93Q82 89 93 95L91 130L93 "+L+"L67 "+L+"Q64 150 71 93Z",c)+sh("M129 93Q118 89 107 95L109 130L107 "+L+"L133 "+L+"Q136 150 129 93Z",c)
+  +sh("M71 93Q53 100 48 134L38 200Q43 205 55 202L64 154Q68 124 72 114Z",c)+sh("M129 93Q147 100 152 134L162 200Q157 205 145 202L136 154Q132 124 128 114Z",c)
+  +'<path d="M93 95L99 120L86 112Z" fill="rgba(0,0,0,.14)"/><path d="M107 95L101 120L114 112Z" fill="rgba(0,0,0,.14)"/>'}
+ if(P.a){var a=P.a.c;if(P.a.k==="w"){x+=sh("M84 86Q100 106 116 86L119 100Q100 120 81 100Z",a)+sh("M95 106L108 108L113 166L98 168Z",a);for(var i=0;i<5;i++)x+=ln("M"+(99+i*3.2)+" 167L"+(99+i*3.2)+" 174",a,1.200)}
+  else x+=sh("M88 86L112 86L100 114Z",a)+'<circle cx="100" cy="96" r="4" fill="'+a+'" stroke="'+k+'" stroke-width=".8"/>'+ln("M93 90L100 104","#fff",1.500).replace('stroke-linecap','stroke-opacity=".6" stroke-linecap')}
+ if(P.g){var g=P.g,tote=/托特/.test(P.gn||"");
+  if(tote)x+=ln("M148 204Q152 172 164 204",g,2.500)+sh("M136 204L180 204L178 252L138 252Z",g);
+  else x+=ln("M80 93Q112 150 148 205",g,3)+sh("M134 204L164 204Q166 226 162 226L136 226Q132 226 134 204Z",g)+ln("M134 210Q149 220 164 210",k,.9)+'<circle cx="149" cy="216" r="2.200" fill="#d9b25a"/>'}
+ x+='<ellipse cx="48" cy="203" rx="5" ry="7" fill="'+sk+'"/><ellipse cx="152" cy="203" rx="5" ry="7" fill="'+sk+'"/>';
+ if(P.ht)x+=sh("M80 40Q80 12 100 12Q120 12 120 40Z",P.ht)+'<ellipse cx="100" cy="41" rx="32" ry="7" fill="'+P.ht+'" stroke="'+k+'" stroke-width=".8"/>'+ln("M80 35Q100 41 120 35","rgba(0,0,0,.2)",1);
+ return'<svg viewBox="0 0 200 372" role="img" aria-label="穿搭模擬圖">'+x+'</svg>'}
+function parts(c){var m={pants:"pants",wide:"wide",skirt:"skirt",long:"long",dress:"dress"};
+ return{t:c.t.c,tn:c.t.n,o:c.o?c.o.c:null,ow:c.o?c.o.w:1,b:c.b.c,sp:m[c.b.shape]||"pants",s:c.s?c.s.c:null,sn:c.s?c.s.n:"",g:c.g?c.g.c:null,gn:c.g?c.g.n:"",a:c.a?{k:c.a.cat==="scarf"?"w":"s",c:c.a.c}:null,bl:c.bl?c.bl.c:null,ht:c.ht?c.ht.c:null}}
+function fig(c){return drawFig(parts(c))}
+function pic(i){return i.img?'<img class="ph" src="'+i.img+'" alt="'+esc(i.n)+'實拍">':'<span class="dot" style="background:'+i.c+'"></span>'}
+function row(lab,it,tg,why){return '<div class="it">'+pic(it)+'<div><b>'+esc(it.n)+'</b>'+(tg?'<span class="tag'+(tg==="主力色"?" m":"")+'">'+tg+'</span>':'')+'<small>'+lab+(why?"：":"")+why+'</small></div></div>'}
+function show(){
+ ancGet();var c=gen();$("gmsg").textContent="";
+ if(!c){$("out").hidden=true;$("gmsg").textContent="先到「新增單品」加入至少一件上衣和一件下身，才能產生穿搭。";return}
+ $("out").hidden=false;$("fig").innerHTML=fig(c);LAST=c;
+ var oc=OPT.occ.filter(function(a){return a[1]===st.occ})[0][0],tp=OPT.temp.filter(function(a){return a[1]===st.temp})[0][0],md=MD.filter(function(a){return a[1]===st.mood})[0][0];
+ $("sum").textContent=oc+"・"+tp.split(" ")[0]+"・"+md+(st.rain?"・雨天":"")+(ANN?"・以「"+ANN+"」為主":"");
+ var why=c.t.face===2?"近臉主力色，臉色顯亮":c.t.face===1?"近臉可穿，搭上鮮明的外套或配件更好":(c.o&&c.o.face===2?"偏挑色，外套敞開穿讓主力色靠近臉":"偏挑色，建議加亮色配件拉開色差");
+ var h=row("上衣",c.t,FT[c.t.face],why);
+ if(c.o)h+=row("外套",c.o,FT[c.o.face],c.o.w>=3?"保暖主力":"輕保暖，可敞開穿");
+ if(c.a)h+=row(CAT[c.a.cat],c.a,"",c.a.cat==="silk"?"亮色放在臉邊，拉開色差":"保暖，圍在外套外面");
+ h+=row("下身",c.b,"","");
+ if(c.s)h+=row("鞋",c.s,"",st.rain&&c.s.rain?"防雨耐髒":"");
+ if(c.g)h+=row("包",c.g,"","");
+ if(c.bl)h+=row("皮帶",c.bl,"","細皮帶收腰");
+ if(c.ht)h+=row("帽子",c.ht,"","擋日曬");
+ if(!c.o&&(st.temp==="cool"||st.temp==="cold"))h+='<div class="note">你的衣櫥還沒有外套，這套在這個溫度可能偏冷。</div>';
+ $("list").innerHTML=h}
+function db(){ancFill();
+ if(!W.length){$("db").innerHTML='<div class="card" style="margin-top:0">衣櫥是空的。到「新增單品」拍照或選照片，一件一件加進來。先加幾件上衣和下身，就能開始產生穿搭。</div>';return}
+ var h="";Object.keys(CAT).forEach(function(c){var a=by(c);if(!a.length)return;
+  h+="<h2>"+CAT[c]+"（"+a.length+"）</h2><div class=\"card\" style=\"margin-top:0\">"+a.map(function(i){return '<div class="it">'+pic(i)+'<div><b>'+esc(i.n)+'</b>'+(i.cat==="top"||i.cat==="outer"?'<span class="tag'+(i.face===2?" m":"")+'">'+FT[i.face]+'</span>':'')+'</div><button class="del" data-id="'+i.id+'">刪除</button></div>'}).join("")+"</div>"});
+ h+='<h2>備份與還原</h2><div class="card" style="margin-top:0"><div class="row"><button class="chip" id="exp">匯出備份</button><button class="chip" id="imp">貼上還原</button></div><textarea id="bk" placeholder="匯出後把文字複製存起來。要還原時貼在這裡，再按「貼上還原」。"></textarea><div class="note" id="bmsg">資料只存在這支手機的瀏覽器，換裝置或清除資料就會消失，建議定期備份。</div></div>';
+ $("db").innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll(".del"),function(b){b.onclick=function(){if(b.dataset.arm){W=W.filter(function(x){return String(x.id)!==b.dataset.id});save();db()}else{b.dataset.arm=1;b.textContent="再按一次刪除"}}});
+ $("exp").onclick=function(){$("bk").value=JSON.stringify(W);$("bk").select();$("bmsg").textContent="已產生備份文字，請全選複製。"};
+ $("imp").onclick=function(){try{var a=JSON.parse($("bk").value);if(!Array.isArray(a))throw 0;W=a;save();db();$("bmsg").textContent="已還原 "+a.length+" 件。"}catch(e){$("bmsg").textContent="格式不對，請貼上完整的備份文字。"}}}
+function readImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,220/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d");cx.drawImage(im,0,0,w,h);var d=cx.getImageData(Math.floor(w*.4),Math.floor(h*.4),Math.max(1,Math.floor(w*.2)),Math.max(1,Math.floor(h*.2))).data,R=0,G=0,B=0,n=d.length/4;for(var i=0;i<d.length;i+=4){R+=d[i];G+=d[i+1];B+=d[i+2]}cb(cv.toDataURL("image/jpeg",.72),"#"+[R/n,G/n,B/n].map(function(v){return("0"+Math.round(v).toString(16)).slice(-2)}).join(""))};im.src=r.result};r.readAsDataURL(file)}
+function forCat(){var c=$("f-cat").value;Array.prototype.forEach.call(document.querySelectorAll("[data-for]"),function(e){e.hidden=e.dataset.for.split(" ").indexOf(c)<0})}
+$("f-cat").onchange=forCat;
+$("f-img").onchange=function(){var f=this.files[0];if(!f)return;readImg(f,function(d,c){curImg=d;$("pv").src=d;$("pv").hidden=false;$("f-c").value=c})};
+$("save").onclick=function(){
+ var n=$("f-n").value.trim(),c=$("f-cat").value,tg="";if(!n){$("fmsg").textContent="請先填名稱。";return}
+ MD.forEach(function(a){if(ftags[a[1]])tg+=a[1]});
+ var it={id:Date.now(),n:n,cat:c,c:$("f-c").value,w:+$("f-w").value,f:+$("f-f").value,face:+$("f-face").value,shape:$("f-shape").value,rain:$("f-rain").checked,tags:tg,img:curImg};
+ if(c!=="top"&&c!=="outer")it.face=1;if(c!=="top"&&c!=="outer")it.w=1;
+ W.push(it);var ok=save();
+ $("fmsg").textContent=ok?"已加入「"+CAT[c]+"」，目前衣櫥共 "+W.length+" 件。可以繼續新增下一件。":"已加入，但儲存空間不足，重新整理後可能消失。請先匯出備份或刪除幾張照片。";
+ $("f-n").value="";$("f-img").value="";$("pv").hidden=true;curImg="";ftags={};tagChips();db()};
+function tab(n){["gen","db","add"].forEach(function(s,i){$(s).hidden=i+1!==n;$("t"+(i+1)).className=i+1===n?"on":""});if(n===1)$("gmsg").textContent=gen()?"":"先到「新增單品」加入至少一件上衣和一件下身，才能產生穿搭。"}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};$("go").onclick=show;
+load();chips("g-occ",OPT.occ,"occ");chips("g-temp",OPT.temp,"temp");chips("g-mood",OPT.mood,"mood");rainChip();tagChips();forCat();db();tab(W.length?1:3);
+
+function nm(i){return i.n}
+function ALLI(){return W.map(nm)}
+function fc(n){var f=W.filter(function(i){return i.n===n&&(i.cat==="top"||i.cat==="outer")})[0];return f?f.face:null}
+function onames(c){var r=[c.t.n];[c.o,c.a,c.b,c.s,c.g,c.bl,c.ht].forEach(function(i){if(i)r.push(i.n)});return r}
+
+var Q=function(i){return document.getElementById(i)},LG=[],LAST=null,PEND=null,SM=null;
+function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+try{LG=JSON.parse(localStorage.getItem("ootd1")||"[]")}catch(e){}
+function lgSave(){SM=null;try{localStorage.setItem("ootd1",JSON.stringify(LG));return true}catch(e){return false}}
+function SMf(){if(SM)return SM;var m={};(LG||[]).forEach(function(l){var s=(l.r-3)/2+.5*l.q;l.items.forEach(function(n){var o=m[n]||(m[n]={n:0,s:0,q:0});o.n++;o.s+=s;o.q+=l.q})});return SM=m}
+function LB(it){var o=SMf()[nm(it)];return o?o.s/o.n*(o.n/(o.n+1.5)):0}
+function rdImg(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,260/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(f)}
+function ch(lab,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=lab;b.onclick=fn;return b}
+function lgForm(){var el=Q("lg-form");el.innerHTML="";
+ if(!PEND){el.innerHTML='<div class="note">到「產生穿搭」按下「記錄今天穿這套」，再回來填實際穿搭的照片和感覺。</div>';return}
+ var c=document.createElement("div");c.className="card";c.style.marginTop="0";
+ c.innerHTML='<b>記錄這次實際穿搭</b><div class="note">實際穿的和建議不一樣的話，點單品移除，或從下面加入。</div><div class="row" id="lg-it" style="margin:8px 0"></div><div class="row" style="margin-bottom:10px"><select id="lg-sel"></select><button class="chip" id="lg-ad">加入</button></div><label class="f">實穿照片（選填，穿上身的整體照或鏡子照）<input type="file" id="lg-img" accept="image/*"></label><img class="pv" id="lg-pv" alt="" hidden><div class="grp"><b>整體滿意度</b><div class="row" id="lg-r"></div></div><div class="grp"><b>氣色</b><div class="row" id="lg-q"></div></div><label class="f">備註（選填，例如：領口太緊、被誇、有點冷）<input type="text" id="lg-n"></label><button class="go" id="lg-sv">儲存這筆紀錄</button><div class="note" id="lg-m"></div>';
+ el.appendChild(c);
+ var it=Q("lg-it");PEND.items.forEach(function(n){it.appendChild(ch(n+" ✕",true,function(){PEND.items=PEND.items.filter(function(x){return x!==n});lgForm()}))});
+ Q("lg-sel").innerHTML=ALLI().map(function(n){return '<option>'+esc2(n)+'</option>'}).join("");
+ Q("lg-ad").onclick=function(){var n=Q("lg-sel").value;if(n&&PEND.items.indexOf(n)<0){PEND.items.push(n);lgForm()}};
+ for(var i=1;i<=5;i++)(function(i){Q("lg-r").appendChild(ch(i+"分",PEND.r===i,function(){PEND.r=i;lgForm()}))})(i);
+ [["好",1],["普通",0],["暗沉",-1]].forEach(function(a){Q("lg-q").appendChild(ch(a[0],PEND.q===a[1],function(){PEND.q=a[1];lgForm()}))});
+ Q("lg-n").value=PEND.note;Q("lg-n").oninput=function(){PEND.note=this.value};
+ if(PEND.img){Q("lg-pv").src=PEND.img;Q("lg-pv").hidden=false}
+ Q("lg-img").onchange=function(){if(this.files[0])rdImg(this.files[0],function(d){PEND.img=d;Q("lg-pv").src=d;Q("lg-pv").hidden=false})};
+ Q("lg-sv").onclick=function(){if(!PEND.items.length){Q("lg-m").textContent="至少要有一件單品。";return}
+  LG.unshift({id:Date.now(),d:new Date().toLocaleDateString("zh-TW"),items:PEND.items,r:PEND.r,q:PEND.q,note:PEND.note,img:PEND.img});var ok=lgSave();PEND=null;lgView(ok?"":"儲存空間不足，照片可能沒存到，建議刪除舊紀錄。")}}
+function lgView(msg){lgForm();var m=SMf(),ks=Object.keys(m).sort(function(a,b){return m[b].s/m[b].n-m[a].s/m[a].n}),h="";
+ if(!LG.length)h='<div class="note">還沒有紀錄。穿過之後記錄幾次，產生器就會開始學你的偏好，這裡也會出現分析。</div>';
+ else{var best=ks.filter(function(k){return m[k].s/m[k].n>0}).slice(0,3),worst=ks.slice().reverse().filter(function(k){return m[k].s/m[k].n<0}).slice(0,3),sg=[];
+  ks.forEach(function(k){var f=fc(k);if(f==null||m[k].n<2)return;var q=m[k].q/m[k].n;if(q>=.5&&f<2)sg.push("「"+k+"」實穿氣色好，可以改標成主力色");if(q<=-.5&&f>0)sg.push("「"+k+"」實穿氣色偏暗，建議標成偏挑色")});
+  h='<h2>分析（共 '+LG.length+' 筆）</h2><div class="card" style="margin-top:0">'+(best.length?'<div><b>穿起來最滿意</b><br>'+best.map(esc2).join("、")+'</div>':'')+(worst.length?'<div style="margin-top:8px"><b>比較不滿意</b><br>'+worst.map(esc2).join("、")+'</div>':'')+(sg.length?'<div style="margin-top:8px"><b>近臉色建議</b><br>'+sg.map(esc2).join("<br>")+'</div>':'<div class="note">同一件穿滿 2 次後，會開始判斷它的近臉效果。</div>')+'<div class="note">產生穿搭時，滿意度高的單品會更常被選到，不滿意的會變少。</div></div><h2>紀錄</h2>'+LG.map(function(l){return '<div class="card" style="margin-top:8px"><div class="it">'+(l.img?'<img class="ph" src="'+l.img+'" alt="實穿">':'')+'<div><b>'+l.d+'　'+l.r+'分　氣色'+(l.q>0?"好":l.q<0?"暗沉":"普通")+'</b><small>'+l.items.map(esc2).join("、")+'</small>'+(l.note?'<small>'+esc2(l.note)+'</small>':'')+'</div><button class="del" data-i="'+l.id+'">刪除</button></div></div>'}).join("")}
+ Q("lg-list").innerHTML=(msg?'<div class="note">'+msg+'</div>':'')+h;
+ Array.prototype.forEach.call(document.querySelectorAll("#lg-list .del"),function(b){b.onclick=function(){if(b.dataset.arm){LG=LG.filter(function(l){return String(l.id)!==b.dataset.i});lgSave();lgView()}else{b.dataset.arm=1;b.textContent="再按一次"}}})}
+var _tab=tab;tab=function(n){Q("lg").hidden=true;Q("t9").className="";_tab(n)};
+Q("t9").onclick=function(){["gen","db","add"].forEach(function(s){if(Q(s))Q(s).hidden=true});["t1","t2","t3"].forEach(function(s){if(Q(s))Q(s).className=""});Q("lg").hidden=false;Q("t9").className="on";lgView()};
+Q("wear").onclick=function(){if(!LAST)return;PEND={items:onames(LAST),r:4,q:0,note:"",img:""};Q("t9").onclick()};
+function ancLists(){return[["t","上衣",by("top")],["o","外套",by("outer")],["b","下身",by("bottom")],["s","鞋",by("shoe")],["g","包",by("bag")],["a","圍巾絲巾",by("scarf").concat(by("silk"))],["bl","皮帶",by("belt")],["ht","帽子",by("hat")]]}
+var ANN="",AN=null;
+function ancFill(){var el=document.getElementById("g-anc");if(!el)return;var v=el.value,h='<option value="">不指定，隨機搭配</option>';ancLists().forEach(function(g){if(!g[2].length)return;h+='<optgroup label="'+g[1]+'">'+g[2].map(function(i){return'<option value="'+g[0]+'|'+esc2(nm(i))+'">'+esc2(nm(i))+'</option>'}).join("")+'</optgroup>'});el.innerHTML=h;el.value=v;if(el.value!==v)el.value=""}
+function ancGet(){var v=document.getElementById("g-anc").value;AN=null;ANN="";var p=v.indexOf("|");if(p<0)return;var k=v.slice(0,p),n=v.slice(p+1),g=ancLists().filter(function(x){return x[0]===k})[0];if(!g)return;var it=g[2].filter(function(i){return nm(i)===n})[0];if(it){AN={k:k,it:it};ANN=n}}
+ancFill();
+</script></body></html>
